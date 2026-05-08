@@ -1,0 +1,296 @@
+# Conecta Cidadão
+
+Transformando reclamações em soluções e cidadãos em protagonistas da cidade.
+
+## Sobre o Projeto
+
+O Conecta Cidadão é uma plataforma digital que conecta cidadãos, órgãos públicos, ONGs e empresas para identificar e resolver problemas urbanos de forma colaborativa, rápida e transparente.
+
+A aplicação permite que usuários registrem ocorrências com foto e localização, enquanto entidades responsáveis podem visualizar, priorizar e solucionar essas demandas.
+
+---
+
+## 🚀 Tecnologias Utilizadas
+
+- **React 19** – Interface do usuário
+- **Vite** – Build tool e dev server
+- **Supabase** – Backend (PostgreSQL + Auth + Storage)
+- **React Router DOM** – Roteamento
+- **Leaflet / React Leaflet** – Mapas interativos
+- **Tailwind CSS 4** – Estilização utilitária
+- **SweetAlert2** – Alertas e modais
+- **Lucide React** – Ícones
+
+---
+
+## 📋 Pré-requisitos
+
+Antes de começar, verifique que você tem instalado:
+
+| Ferramenta | Versão mínima | Como instalar |
+|------------|---------------|---------------|
+| Node.js    | 18.x          | https://nodejs.org |
+| npm        | 9.x           | Incluído no Node.js |
+| Git        | 2.x           | https://git-scm.com |
+
+---
+
+## 🔧 Instalação
+
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/CaioFigueiraMachado/Conecta_Cidadao.git
+   cd conecta-cidadao
+   ```
+
+2. **Instale as dependências:**
+   ```bash
+   npm install
+   ```
+
+   > Isso instalará todas as bibliotecas listadas no `package.json` na pasta `node_modules/`.
+
+---
+
+## ⚙️ Configuração
+
+### 1. Configuração do Supabase
+
+1. Crie uma conta em [supabase.com](https://supabase.com) (gratuita)
+2. Crie um novo projeto:
+   - Clique em **New Project**
+   - Preencha:
+     - **Organization** – escolha ou crie uma
+     - **Project name** – `conecta-cidadao` (ou outro nome)
+     - **Database Password** – anote esta senha
+     - **Region** – escolha a mais próxima (ex: South America)
+   - Aguarde a criação (2-3 minutos)
+
+3. Obtenha as credenciais:
+   - Vá em **Settings** → **API**
+   - Copie:
+     - `Project URL` → será `VITE_SUPABASE_URL`
+     - `anon public key` → será `VITE_SUPABASE_KEY`
+
+### 2. Variáveis de Ambiente
+
+Crie um arquivo `.env` na raiz do projeto com as credenciais:
+
+```env
+VITE_SUPABASE_URL=https://seu-projeto.supabase.co
+VITE_SUPABASE_KEY=sua-chave-anon-aqui
+```
+
+> **Importante:** As variáveis devem começar com `VITE_` para serem acessadas no Vite.
+
+### 3. Banco de Dados
+
+Toda a estrutura do banco de dados (tabelas e RLS) foi atualizada e consolidada. 
+Abra o arquivo `setup-database.sql` (na raiz do projeto), copie o seu conteúdo e execute-o no **Supabase SQL Editor**.
+
+Este script garante a estrutura e cria as seguintes tabelas/colunas:
+- `users`: Adição de `profilepic` e `bannerpic`.
+- `benefits`: Adição de colunas extras como `imagem` e `descricao`.
+- `redeemed`: Tabela de resgates de benefícios.
+- `points_transactions`: Histórico unificado de transações de pontos (créditos e débitos), essencial para o extrato de pontos.
+- **Políticas RLS** de segurança para as tabelas `users`, `benefits`, `redeemed` e `points_transactions`.
+
+### 4. Storage (Upload de Fotos)
+
+Para permitir envio de fotos nas ocorrências:
+1. No Supabase Dashboard, vá em **Storage**
+2. Crie bucket `occurrence-photos`
+3. Configure políticas de acesso (RLS)
+
+---
+
+## 🏃 Execução
+
+```bash
+# Inicia servidor de desenvolvimento
+npm run dev
+```
+
+A aplicação estará disponível em: **http://localhost:5173**
+
+---
+
+## 🏗️ Build para Produção
+
+```bash
+# Cria build otimizado
+npm run build
+```
+
+Os arquivos serão gerados na pasta `dist/`.
+
+Para visualizar o build localmente:
+```bash
+npm run preview
+```
+
+---
+
+## 📁 Estrutura do Projeto
+
+```
+conecta-cidadao/
+├── .env                      # Variáveis de ambiente (não commitado)
+├── .env.example              # Exemplo de variáveis
+├── index.html                # HTML principal
+├── package.json              # Dependências e scripts
+├── vite.config.js            # Configuração do Vite
+├── eslint.config.js          # Configuração ESLint
+├── src/
+│   ├── components/           # Componentes reutilizáveis
+│   │   ├── DashboardLayout.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Header.jsx
+│   │   └── PrivateRoute.jsx
+│   ├── contexts/             # Contextos React
+│   │   └── AuthContext.jsx
+│   ├── pages/                # Páginas da aplicação
+│   │   ├── dashboards/       # Dashboards por perfil
+│   │   │   ├── DashboardAdmin.jsx
+│   │   │   ├── DashboardCidadao.jsx
+│   │   │   ├── DashboardOrgao.jsx
+│   │   │   ├── DashboardParceiro.jsx
+│   │   │   ├── Demandas.jsx
+│   │   │   ├── GestaoUsuarios.jsx
+│   │   │   ├── MapaOperacional.jsx
+│   │   │   ├── Ocorrencias.jsx
+│   │   │   ├── Ocorrencias_FIX.jsx
+│   │   │   ├── Pontos.jsx
+│   │   │   └── Configuracoes.jsx
+│   │   ├── Home.jsx
+│   │   ├── Login.jsx
+│   │   ├── MapaPublico.jsx
+│   │   ├── Problematica.jsx
+│   │   ├── QuemSomos.jsx
+│   │   └── Perfil.jsx
+│   ├── services/             # Integrações
+│   │   ├── storage.js
+│   │   └── supabase.js
+│   ├── App.jsx               # Componente raiz
+│   └── main.jsx              # Ponto de entrada
+├── public/                   # Arquivos estáticos (favicon, imagens)
+└── dist/                     # Build de produção (gerado)
+```
+
+---
+
+## 🔐 Perfis de Acesso
+
+| Perfil    | Funcionalidades principais |
+|-----------|---------------------------|
+| Cidadão   | Mapa público, registrar ocorrências, acompanhar status |
+| Órgão     | Visualizar/gerenciar ocorrências da região, alterar status |
+| Parceiro  | Acompanhar demandas e pontos de interesse |
+| Admin     | Gestão completa de usuários, categorias, configurações |
+
+---
+
+## 🗄️ Banco de Dados – Estrutura
+
+Tabelas principais (devem ser criadas via SQL):
+
+| Tabela           | Descrição |
+|------------------|-----------|
+| `profiles`       | Perfil do usuário (tipo: cidadao, orgao, parceiro, admin) |
+| `occurrences`    | Ocorrências reportadas por cidadãos |
+| `demands`        | Demandas e prioridades definidas por órgãos |
+| `points`         | Pontos de interesse (ônibus, postos, etc.) |
+| `categories`     | Categorias de ocorrências (iluminação, buraco, etc.) |
+| `status_history` | Histórico de alterações de status |
+
+---
+
+## 🎯 Workflow da Aplicação
+
+1. **Cidadão** → Login → Acessa mapa → Clica em ponto → Preenche formulário → Envia ocorrência
+2. **Órgão** → Login → Visualiza ocorrências atribuídas → Altera status → Resolve
+3. **Parceiro** → Login → Visualiza demandas → Acompanha pontos
+4. **Admin** → Gerencia usuários, categorias, configurações do sistema
+
+---
+
+## 🐛 Troubleshooting
+
+### Erro: "Cannot find module"
+```bash
+rm -rf node_modules package-lock.json
+npm install
+```
+
+### Erro: "VITE_SUPABASE_URL is not defined"
+- Verifique se o arquivo `.env` está na raiz do projeto
+- Certifique-se de que as variáveis começam com `VITE_`
+- Reinicie o servidor (`Ctrl+C` && `npm run dev`)
+
+### Erro de CORS no Supabase
+- No painel Supabase: **Authentication** → **URL Configuration**
+- Adicione `http://localhost:5173` em **Redirect URLs**
+
+### Mapa não aparece
+- Verifique se o CSS do Leaflet está carregado (já incluso no projeto)
+- Abra o console do navegador (`F12`) para ver erros de API key ou rede
+
+### Build falha
+```bash
+npm run clean   # se existir script clean
+npm run build
+```
+
+---
+
+## 📦 Dependências Principais
+
+```json
+{
+  "dependencies": {
+    "@supabase/supabase-js": "^2.104.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.8.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.14.1",
+    "sweetalert2": "^11.26.24",
+    "sweetalert2-react-content": "^5.1.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "autoprefixer": "^10.5.0",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "postcss": "^8.5.10",
+    "tailwindcss": "^4.2.2",
+    "vite": "^8.0.4"
+  }
+}
+```
+
+---
+
+## 🔄 Comandos
+
+```bash
+npm run dev        # Inicia dev server
+npm run build      # Build para produção
+npm run preview    # Preview do build
+npm run lint       # Verificação de código
+```
+
+---
+
+## 📝 Licença
+
+Projeto interno – Caio Figueira Machado
+#   C o n e c t a C i d a d a o  
+ 

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta Cidadão - Criar Ocorrência</title>
+    <!-- Tailwind CSS para Estilização Premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .title-font {
+            font-family: 'Outfit', sans-serif;
+        }
+        /* Custom scrollbar para simular toque nativo */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        /* Efeito tátil de clique */
+        .tap-active:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
+
+    <div class="text-center mb-8 max-w-xl text-white">
+        <h1 class="text-4xl font-extrabold tracking-tight title-font mb-2">Formulário de Nova Ocorrência</h1>
+        <p class="text-slate-400 text-sm">
+            Importe este arquivo no Figma para obter o Frame de Cadastro de Reporte com Mapa perfeitamente vetorizado.
+        </p>
+    </div>
+
+    <!-- 📱 SMARTPHONE CONTAINER FRAME -->
+    <div class="relative w-[390px] h-[844px] bg-slate-50 rounded-[50px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] border-[12px] border-slate-900 overflow-hidden flex flex-col select-none">
+        
+        <!-- Status Bar do Celular -->
+        <div class="w-full h-11 bg-slate-50 flex justify-between items-center px-8 flex-shrink-0 text-slate-800 font-bold text-xs relative z-50">
+            <div>09:41</div>
+            <!-- Dynamic Island/Notch Simulado -->
+            <div class="w-28 h-5 bg-black rounded-full absolute left-1/2 -translate-x-1/2 top-3"></div>
+            <div class="flex items-center gap-1.5">
+                <span>📶</span>
+                <span>🛜</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <!-- ──────── SCREEN WRAPPER ──────── -->
+        <div class="flex-grow overflow-y-auto px-5 pb-24 pt-2 space-y-5">
+            
+            <div class="text-center">
+                <h3 class="text-xl font-black text-slate-800 title-font">Nova Ocorrência</h3>
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-0.5">Sua voz transforma a cidade</p>
+            </div>
+
+            <form class="space-y-4" onsubmit="event.preventDefault();">
+                <!-- Título -->
+                <div class="space-y-1">
+                    <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">O que aconteceu?</label>
+                    <input type="text" placeholder="Ex: Vazamento de água, buraco..." class="w-full px-5 py-3.5 bg-slate-100 border-none rounded-2xl focus:ring-2 focus:ring-blue-500 font-bold text-xs outline-none transition-all">
+                </div>
+
+                <!-- Seletor de Categoria (Chips Horizontais) -->
+                <div class="space-y-1.5">
+                    <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Categoria</label>
+                    <div class="flex gap-2 overflow-x-auto pb-1">
+                        <span class="px-4 py-2.5 bg-blue-600 text-white rounded-xl text-xs font-bold tap-active flex items-center gap-1.5 flex-shrink-0 cursor-pointer shadow-md shadow-blue-500/20">🛣️ Asfalto</span>
+                        <span class="px-4 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold tap-active flex items-center gap-1.5 flex-shrink-0 cursor-pointer">💡 Iluminação</span>
+                        <span class="px-4 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold tap-active flex items-center gap-1.5 flex-shrink-0 cursor-pointer">🗑️ Lixo</span>
+                        <span class="px-4 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold tap-active flex items-center gap-1.5 flex-shrink-0 cursor-pointer">🚨 Segurança</span>
+                    </div>
+                </div>
+
+                <!-- Mapa Simulado -->
+                <div class="space-y-1.5">
+                    <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Localização no Mapa</label>
+                    <div class="w-full h-32 rounded-2xl overflow-hidden border border-slate-200 shadow-inner relative z-0">
+                        <!-- Imagem do mapa conceitual -->
+                        <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=400" class="w-full h-full object-cover" alt="Map mockup">
+                        <!-- Pino vermelho no centro -->
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span class="text-3xl drop-shadow-md transform -translate-y-2">📍</span>
+                        </div>
+                        <div class="absolute bottom-2 left-2 right-2 bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg border border-slate-100 text-center pointer-events-none">
+                            <p class="text-[8px] font-black text-slate-500 uppercase tracking-tight">Arraste para marcar o local exato</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nível de Urgência -->
+                <div class="space-y-1.5">
+                    <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Nível de Urgência</label>
+                    <div class="grid grid-cols-3 gap-2 font-sans">
+                        <span class="py-2.5 text-center bg-white border border-slate-200 text-slate-600 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer hover:border-emerald-500 hover:text-emerald-600">Baixa</span>
+                        <span class="py-2.5 text-center bg-blue-50 border border-blue-200 text-blue-600 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer shadow-sm">Média</span>
+                        <span class="py-2.5 text-center bg-white border border-slate-200 text-slate-600 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer hover:border-red-500 hover:text-red-600">Alta</span>
+                    </div>
+                </div>
+
+                <!-- Detalhes -->
+                <div class="space-y-1">
+                    <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Descrição</label>
+                    <textarea rows="2" placeholder="Detalhes do problema (opcional)..." class="w-full px-5 py-3 bg-slate-100 border-none rounded-2xl focus:ring-2 focus:ring-blue-500 font-bold text-xs outline-none resize-none transition-all"></textarea>
+                </div>
+
+                <!-- Enviar -->
+                <a href="dashboard_cidadao.html" class="block w-full text-center bg-blue-600 text-white font-black py-4 rounded-2xl shadow-xl shadow-blue-500/20 tap-active uppercase tracking-widest text-[9px]">
+                    Enviar Ocorrência
+                </a>
+            </form>
+        </div>
+
+        <!-- ──────── BOTTOM NAVIGATION BAR ──────── -->
+        <div class="absolute bottom-0 inset-x-0 h-20 bg-white border-t border-slate-200/80 flex justify-around items-center px-4 z-40 rounded-b-[38px] pb-4">
+            
+            <a href="dashboard_cidadao.html" class="flex flex-col items-center gap-1 text-slate-400 font-black text-[9px] uppercase tracking-wider tap-active transition-all">
+                <span class="text-lg">🏠</span>
+                <span>Início</span>
+            </a>
+
+            <a href="criar_ocorrencia.html" class="flex flex-col items-center gap-1 text-blue-600 font-black text-[9px] uppercase tracking-wider tap-active transition-all">
+                <span class="text-lg">➕</span>
+                <span>Reportar</span>
+            </a>
+
+            <a href="clube_beneficios.html" class="flex flex-col items-center gap-1 text-slate-400 font-black text-[9px] uppercase tracking-wider tap-active transition-all">
+                <span class="text-lg">🎁</span>
+                <span>Clube</span>
+            </a>
+
+            <a href="perfil_configuracoes.html" class="flex flex-col items-center gap-1 text-slate-400 font-black text-[9px] uppercase tracking-wider tap-active transition-all">
+                <span class="text-lg">👤</span>
+                <span>Perfil</span>
+            </a>
+
+        </div>
+
+        <!-- Home Indicator do iOS -->
+        <div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-900/60 rounded-full z-50"></div>
+
+    </div>
+
+</body>
+</html>

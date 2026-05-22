@@ -85,9 +85,9 @@ export default function ConfiguracoesGerais() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           
           {/* Points & Global Config */}
-          <div className="bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-sm space-y-10">
-            <div className="flex items-center gap-4">
-              <div className="p-4 bg-blue-50 text-blue-600 rounded-2xl"><Settings size={24} /></div>
+          <div className="bg-white rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-10 border border-slate-100 shadow-sm space-y-8 sm:space-y-10">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <div className="p-3 sm:p-4 bg-blue-50 text-blue-600 rounded-xl sm:rounded-2xl"><Settings size={20} className="sm:w-[24px] sm:h-[24px]" /></div>
               <div>
                 <h3 className="text-xl font-black text-slate-800">Regras de Negócio</h3>
                 <p className="text-xs text-slate-400 font-medium">Controle de gamificação e alertas</p>
@@ -134,12 +134,12 @@ export default function ConfiguracoesGerais() {
                 />
               </div>
 
-              <div className="flex items-center justify-between p-8 bg-slate-900 rounded-[2.5rem] text-white shadow-xl">
+              <div className="flex items-center justify-between p-6 sm:p-8 bg-slate-900 rounded-2xl sm:rounded-[2.5rem] text-white shadow-xl">
                 <div>
-                  <p className="font-black text-lg flex items-center gap-2 tracking-tighter">
-                    <ShieldAlert className="text-red-500" size={20} /> Modo Manutenção
+                  <p className="font-black text-base sm:text-lg flex items-center gap-2 tracking-tighter">
+                    <ShieldAlert className="text-red-500 w-[18px] h-[18px] sm:w-[20px] sm:h-[20px]" /> Modo Manutenção
                   </p>
-                  <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Bloqueia novos acessos</p>
+                  <p className="text-[9px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Bloqueia novos acessos</p>
                 </div>
                 <button 
                   type="button"
@@ -161,40 +161,40 @@ export default function ConfiguracoesGerais() {
           </div>
 
           {/* Categories Management */}
-          <div className="bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-sm flex flex-col space-y-10">
-            <div className="flex items-center gap-4">
-              <div className="p-4 bg-purple-50 text-purple-600 rounded-2xl"><Layers size={24} /></div>
+          <div className="bg-white rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-10 border border-slate-100 shadow-sm flex flex-col space-y-8 sm:space-y-10">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <div className="p-3 sm:p-4 bg-purple-50 text-purple-600 rounded-xl sm:rounded-2xl"><Layers size={20} className="sm:w-[24px] sm:h-[24px]" /></div>
               <div>
                 <h3 className="text-xl font-black text-slate-800">Categorias de Demanda</h3>
-                <p className="text-xs text-slate-400 font-medium">Gestão de tipos de ocorrências</p>
+                <p className="text-[10px] sm:text-xs text-slate-400 font-medium">Gestão de tipos de ocorrências</p>
               </div>
             </div>
 
-            <div className="flex gap-4">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
               <input 
                 type="text" 
                 placeholder="Ex: Iluminação Pública..." 
                 value={newCat}
                 onChange={(e) => setNewCat(e.target.value)}
-                className="flex-1 bg-slate-50 border border-slate-100 rounded-2xl px-6 py-4 font-bold focus:ring-2 ring-blue-500 outline-none transition-all"
+                className="w-full sm:flex-1 bg-slate-50 border border-slate-100 rounded-xl sm:rounded-2xl px-5 sm:px-6 py-3.5 sm:py-4 font-bold focus:ring-2 ring-blue-500 outline-none transition-all text-sm sm:text-base"
               />
               <button 
                 onClick={handleAddCat}
-                className="bg-slate-900 text-white px-10 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-blue-600 transition-all flex items-center gap-2 active:scale-95"
+                className="bg-slate-900 text-white w-full sm:w-auto px-6 sm:px-10 py-4 sm:py-0 rounded-xl sm:rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-blue-600 transition-all flex items-center justify-center gap-2 active:scale-95"
               >
                 <Plus size={18} /> ADD
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto space-y-4 max-h-[450px] pr-2 custom-scrollbar">
+            <div className="flex-1 overflow-y-auto space-y-3 sm:space-y-4 max-h-[450px] pr-2 custom-scrollbar">
               {categories.length > 0 ? categories.map(cat => (
-                <div key={cat.id} className="flex items-center justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100 group hover:border-blue-200 transition-all">
-                  <span className="font-black text-slate-700 uppercase text-xs tracking-widest">{cat.name}</span>
+                <div key={cat.id} className="flex items-center justify-between p-4 sm:p-5 bg-slate-50 rounded-xl sm:rounded-2xl border border-slate-100 group hover:border-blue-200 transition-all">
+                  <span className="font-black text-slate-700 uppercase text-[10px] sm:text-xs tracking-widest truncate mr-2">{cat.name}</span>
                   <button 
                     onClick={() => handleDeleteCat(cat.id)}
-                    className="p-3 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all opacity-0 group-hover:opacity-100"
+                    className="p-2 sm:p-3 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg sm:rounded-xl transition-all opacity-100 sm:opacity-0 group-hover:opacity-100 flex-shrink-0"
                   >
-                    <Trash2 size={20} />
+                    <Trash2 size={18} className="sm:w-[20px] sm:h-[20px]" />
                   </button>
                 </div>
               )) : (

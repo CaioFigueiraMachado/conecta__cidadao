@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import DashboardLayout from '../../components/DashboardLayout';
 import { AlertTriangle, MapPin, CheckCircle, Clock, ChevronRight, Filter, Send, X, User, RefreshCw } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
@@ -13,6 +13,8 @@ export default function Ocorrencias() {
   const [loading, setLoading] = useState(true);
   const [filtro, setFiltro] = useState('Todos');
 
+  const messagesEndRef = useRef(null);
+
   const loadData = async () => {
     if (user?.id) {
       setLoading(true);
@@ -26,32 +28,41 @@ export default function Ocorrencias() {
     loadData();
   }, [user]);
 
+  const loadMessages = async () => {
+    if (selectedOc) {
+      const msgs = await getMessagesByReport(selectedOc.id);
+      setMessages(msgs);
+    }
+  };
+
   useEffect(() => {
     if (selectedOc) {
-      const loadMessages = async () => {
-        const msgs = await getMessagesByReport(selectedOc.id);
-        setMessages(msgs);
-      };
       loadMessages();
       const unsub = subscribeToMessages(selectedOc.id, () => loadMessages());
       return unsub;
     }
   }, [selectedOc]);
 
+  useEffect(() => {
+    if (messages.length > 0) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages]);
+
   const handleSendMessage = async (e) => {
     e.preventDefault();
     if (!newMessage.trim()) return;
+    const textToSend = newMessage;
+    setNewMessage('');
     
     await addMessage(selectedOc.id, {
       senderId: user.id,
       senderName: user.name,
-      text: newMessage,
+      text: textToSend,
       role: user.role
     });
     
-    const msgs = await getMessagesByReport(selectedOc.id);
-    setMessages(msgs);
-    setNewMessage('');
+    await loadMessages();
   };
 
   const filteredOcorrencias = ocorrencias.filter(oc => {
@@ -159,53 +170,54 @@ export default function Ocorrencias() {
 
       {/* Chat Modal */}
       {selectedOc && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-md animate-in fade-in">
-          <div className="bg-white w-full max-w-2xl h-[600px] rounded-[3rem] shadow-2xl flex flex-col overflow-hidden animate-in zoom-in duration-300">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-slate-900/60 backdrop-blur-md animate-in fade-in">
+          <div className="bg-white w-full max-w-2xl h-[90vh] sm:h-[600px] rounded-3xl sm:rounded-[3rem] shadow-2xl flex flex-col overflow-hidden animate-in zoom-in duration-300">
             {/* Header */}
-            <div className="p-8 bg-slate-900 text-white flex justify-between items-center">
+            <div className="p-5 sm:p-8 bg-slate-900 text-white flex justify-between items-center">
               <div>
-                <h3 className="text-xl font-black tracking-tight">{selectedOc.titulo}</h3>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Chat com Órgão Público · #{selectedOc.id}</p>
+                <h3 className="text-lg sm:text-xl font-black tracking-tight truncate max-w-[200px] sm:max-w-none">{selectedOc.titulo}</h3>
+                <p className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Chat com Órgão Público · #{selectedOc.id}</p>
               </div>
               <button onClick={() => setSelectedOc(null)} className="p-2 hover:bg-white/10 rounded-full transition-colors">
-                <X size={24} />
+                <X size={20} className="sm:w-[24px] sm:h-[24px]" />
               </button>
             </div>
 
             {/* Messages Area */}
-            <div className="flex-1 overflow-y-auto p-8 space-y-6 bg-slate-50/50 custom-scrollbar">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-8 space-y-4 sm:space-y-6 bg-slate-50/50 custom-scrollbar">
               {messages.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center opacity-40">
-                  <div className="w-16 h-16 bg-slate-200 rounded-full flex items-center justify-center mb-4"><Send size={24} /></div>
-                  <p className="font-bold text-sm">Nenhuma mensagem ainda.<br/>Inicie o contato com a prefeitura.</p>
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 bg-slate-200 rounded-full flex items-center justify-center mb-4"><Send size={20} /></div>
+                  <p className="font-bold text-xs sm:text-sm">Nenhuma mensagem ainda.<br/>Inicie o contato com a prefeitura.</p>
                 </div>
               ) : messages.map((m) => (
                 <div key={m.id} className={`flex ${m.sender_id === user.id ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-[80%] p-4 rounded-[1.5rem] shadow-sm ${
+                  <div className={`max-w-[85%] sm:max-w-[80%] p-3.5 sm:p-4 rounded-[1.25rem] sm:rounded-[1.5rem] shadow-sm ${
                     m.sender_id === user.id 
                       ? 'bg-blue-600 text-white rounded-tr-none' 
                       : 'bg-white border border-slate-100 text-slate-800 rounded-tl-none'
                   }`}>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[9px] font-black uppercase opacity-70 tracking-widest">{m.sender_name}</span>
-                      <span className="text-[9px] font-bold opacity-50">{m.timestamp}</span>
+                      <span className="text-[8px] sm:text-[9px] font-black uppercase opacity-70 tracking-widest">{m.sender_name}</span>
+                      <span className="text-[8px] sm:text-[9px] font-bold opacity-50">{m.timestamp}</span>
                     </div>
-                    <p className="text-sm font-medium leading-relaxed">{m.content}</p>
+                    <p className="text-xs sm:text-sm font-medium leading-relaxed">{m.content}</p>
                   </div>
                 </div>
               ))}
+              <div ref={messagesEndRef} />
             </div>
 
             {/* Input Area */}
-            <form onSubmit={handleSendMessage} className="p-6 bg-white border-t border-slate-100 flex gap-4 items-center">
+            <form onSubmit={handleSendMessage} className="p-4 sm:p-6 bg-white border-t border-slate-100 flex gap-3 sm:gap-4 items-center">
               <input 
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 placeholder="Escreva sua mensagem..." 
-                className="flex-1 px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-blue-500 font-bold text-sm"
+                className="flex-1 px-4 py-3 sm:px-6 sm:py-4 bg-slate-50 border-none rounded-xl sm:rounded-2xl focus:ring-2 focus:ring-blue-500 font-bold text-xs sm:text-sm"
               />
-              <button type="submit" className="p-4 bg-blue-600 text-white rounded-2xl hover:bg-blue-700 shadow-xl shadow-blue-100 transition-all active:scale-95">
-                <Send size={20} />
+              <button type="submit" className="p-3.5 sm:p-4 bg-blue-600 text-white rounded-xl sm:rounded-2xl hover:bg-blue-700 shadow-xl shadow-blue-100 transition-all active:scale-95">
+                <Send size={18} className="sm:w-[20px] sm:h-[20px]" />
               </button>
             </form>
           </div>

@@ -154,44 +154,44 @@ export default function DashboardCidadao() {
       <div className="flex flex-col gap-8">
 
         {/* Welcome & Stats */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 bg-white p-8 md:p-10 rounded-[3rem] shadow-sm border border-slate-100 flex flex-col justify-between">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="lg:col-span-2 bg-white p-6 sm:p-10 rounded-3xl sm:rounded-[3rem] shadow-sm border border-slate-100 flex flex-col justify-between">
             <div>
-              <h2 className="text-3xl font-black text-slate-800 mb-2">Olá, {user?.name?.split(' ')[0]}! </h2>
-              <p className="text-slate-500 font-medium mb-8">Sua voz transforma nossa cidade. Continue reportando para melhorar sua região.</p>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-800 mb-2">Olá, {user?.name?.split(' ')[0]}! </h2>
+              <p className="text-slate-500 font-medium mb-6 sm:mb-8 text-sm sm:text-base">Sua voz transforma nossa cidade. Continue reportando para melhorar sua região.</p>
             </div>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-3 gap-3 sm:gap-6">
               {[
                 { label: 'Ocorrências', value: ocorrencias.length, color: 'orange', icon: AlertTriangle },
                 { label: 'Resolvidas', value: ocorrencias.filter(o => o.status === 'Resolvido').length, color: 'green', icon: CheckCircle },
-                { label: 'Pontos Acumulados', value: pontos, color: 'blue', icon: Star },
+                { label: 'Pontos', value: pontos, color: 'blue', icon: Star },
               ].map((stat, i) => (
-                <div key={i} className={`bg-slate-50 p-5 rounded-[2rem] border border-slate-100`}>
-                  <div className="flex items-center gap-2 mb-2">
-                    <stat.icon size={14} className={`text-${stat.color}-500`} />
-                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{stat.label}</span>
+                <div key={i} className="bg-slate-50 p-3 sm:p-5 rounded-2xl sm:rounded-[2rem] border border-slate-100">
+                  <div className="flex items-center gap-1.5 sm:gap-2 mb-1 sm:mb-2">
+                    <stat.icon size={12} className={`text-${stat.color}-500`} />
+                    <span className="text-[8px] sm:text-[10px] font-black uppercase tracking-widest text-slate-400 leading-tight">{stat.label}</span>
                   </div>
-                  <span className="text-3xl font-black text-slate-800">{stat.value}</span>
+                  <span className="text-2xl sm:text-3xl font-black text-slate-800">{stat.value}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Gamification Card */}
-          <div className="bg-gradient-to-br from-blue-600 to-blue-800 p-8 rounded-[3rem] shadow-xl text-white relative overflow-hidden group">
+          <div className="bg-gradient-to-br from-blue-600 to-blue-800 p-6 sm:p-8 rounded-3xl sm:rounded-[3rem] shadow-xl text-white relative overflow-hidden group">
             <div className="absolute top-0 right-0 -mr-8 -mt-8 text-white/10 group-hover:scale-[1.02] transition-transform duration-1000">
-              <Star size={160} fill="currentColor" />
+              <Star size={140} fill="currentColor" />
             </div>
             <div className="relative z-10">
               <p className="text-xs font-black uppercase tracking-widest text-blue-200 mb-1">Status Atual</p>
-              <h3 className="text-3xl font-black mb-6 tracking-tight">{nivelInfo.label}</h3>
+              <h3 className="text-2xl sm:text-3xl font-black mb-4 sm:mb-6 tracking-tight">{nivelInfo.label}</h3>
 
-              <div className="space-y-2 mb-8">
+              <div className="space-y-2 mb-6 sm:mb-8">
                 <div className="flex justify-between text-xs font-black uppercase tracking-widest text-blue-100">
                   <span>{pontos} pts</span>
                   <span>Meta: {nivelInfo.next} pts</span>
                 </div>
-                <div className="w-full bg-blue-900/40 rounded-full h-3 shadow-inner">
+                <div className="w-full bg-blue-900/40 rounded-full h-2.5 sm:h-3 shadow-inner">
                   <div
                     className="bg-yellow-400 h-full rounded-full transition-all duration-1000 shadow-[0_0_15px_rgba(250,204,21,0.5)]"
                     style={{ width: `${Math.min((pontos / nivelInfo.next) * 100, 100)}%` }}
@@ -202,7 +202,7 @@ export default function DashboardCidadao() {
               <button
                 onClick={() => !isMaintenance && setShowModal(true)}
                 disabled={isMaintenance}
-                className={`w-full font-black py-3 rounded-2xl transition-all shadow-lg active:scale-95 ${
+                className={`w-full font-black py-2.5 sm:py-3 rounded-xl sm:rounded-2xl transition-all shadow-lg active:scale-95 text-sm ${
                   isMaintenance ? 'bg-slate-300 text-slate-500 cursor-not-allowed' : 'bg-white text-blue-600 hover:bg-blue-50'
                 }`}
               >
@@ -213,41 +213,43 @@ export default function DashboardCidadao() {
         </div>
 
         {/* Recent History */}
-        <div className="bg-white rounded-[3rem] shadow-sm border border-slate-100 overflow-hidden">
-          <div className="p-8 border-b border-slate-100 flex justify-between items-center">
-            <h3 className="text-xl font-black text-slate-800">Meu Histórico Recente</h3>
+        <div className="bg-white rounded-3xl sm:rounded-[3rem] shadow-sm border border-slate-100 overflow-hidden">
+          <div className="p-5 sm:p-8 border-b border-slate-100 flex justify-between items-center">
+            <h3 className="text-base sm:text-xl font-black text-slate-800">Meu Histórico Recente</h3>
           </div>
           <div className="divide-y divide-slate-50">
             {loading ? (
-              <div className="p-20 text-center">
-                <Loader2 size={32} className="animate-spin mx-auto text-slate-300" />
+              <div className="p-12 sm:p-20 text-center">
+                <Loader2 size={28} className="animate-spin mx-auto text-slate-300" />
               </div>
             ) : ocorrencias.length === 0 ? (
-              <div className="p-20 text-center">
-                <AlertTriangle size={48} className="mx-auto mb-4 text-slate-200" />
+              <div className="p-12 sm:p-20 text-center">
+                <AlertTriangle size={40} className="mx-auto mb-4 text-slate-200" />
                 <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Nenhum registro encontrado</p>
                 <button onClick={() => setShowModal(true)} className="mt-4 text-blue-600 font-black text-sm hover:underline">Fazer meu primeiro reporte</button>
               </div>
             ) : [...ocorrencias].reverse().slice(0, 5).map(oc => (
-              <div key={oc.id} className="p-8 hover:bg-slate-50 transition-all flex flex-col md:flex-row md:items-center justify-between gap-6 group">
-                <div className="flex gap-6">
-                  <div className={`w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm ${oc.status === 'Resolvido' ? 'bg-green-100 text-green-600' :
-                      oc.status === 'Em andamento' ? 'bg-purple-100 text-purple-600' : 'bg-orange-100 text-orange-600'
-                    }`}>
-                    {oc.status === 'Resolvido' ? <CheckCircle size={24} /> : oc.status === 'Em andamento' ? <Clock size={24} /> : <AlertTriangle size={24} />}
+              <div key={oc.id} className="p-5 sm:p-8 hover:bg-slate-50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+                <div className="flex gap-4 sm:gap-6">
+                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm ${
+                    oc.status === 'Resolvido' ? 'bg-green-100 text-green-600' :
+                    oc.status === 'Em andamento' ? 'bg-purple-100 text-purple-600' : 'bg-orange-100 text-orange-600'
+                  }`}>
+                    {oc.status === 'Resolvido' ? <CheckCircle size={20} /> : oc.status === 'Em andamento' ? <Clock size={20} /> : <AlertTriangle size={20} />}
                   </div>
-                  <div>
-                    <h4 className="font-black text-slate-800 text-lg mb-1 group-hover:text-blue-600 transition-colors">{oc.titulo}</h4>
-                    <p className="text-sm text-slate-500 font-medium flex items-center gap-1.5">
-                      <MapPin size={14} className="text-slate-300" /> {oc.local}
+                  <div className="min-w-0">
+                    <h4 className="font-black text-slate-800 text-base sm:text-lg mb-0.5 group-hover:text-blue-600 transition-colors truncate">{oc.titulo}</h4>
+                    <p className="text-xs text-slate-500 font-medium flex items-center gap-1.5 truncate">
+                      <MapPin size={12} className="text-slate-300 flex-shrink-0" /> {oc.local}
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-4 justify-between md:justify-end">
-                  <span className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border ${oc.status === 'Resolvido' ? 'bg-green-50 text-green-600 border-green-100' :
-                      oc.status === 'Em andamento' ? 'bg-purple-50 text-purple-600 border-purple-100' : 'bg-orange-50 text-orange-600 border-orange-100'
-                    }`}>{oc.status}</span>
-                  <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">{oc.data}</span>
+                <div className="flex items-center gap-3 justify-between sm:justify-end">
+                  <span className={`px-3 py-1.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest border ${
+                    oc.status === 'Resolvido' ? 'bg-green-50 text-green-600 border-green-100' :
+                    oc.status === 'Em andamento' ? 'bg-purple-50 text-purple-600 border-purple-100' : 'bg-orange-50 text-orange-600 border-orange-100'
+                  }`}>{oc.status}</span>
+                  <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest hidden sm:block">{oc.data}</span>
                 </div>
               </div>
             ))}
@@ -370,16 +372,16 @@ export default function DashboardCidadao() {
         </div>
       )}
 
-      {/* Floating Action Button */}
+      {/* Floating Action Button — reposicionado para não sobrepor nav mobile */}
       {!showModal && (
         <button
           onClick={() => !isMaintenance && setShowModal(true)}
           disabled={isMaintenance}
-          className={`fixed bottom-10 right-10 z-50 w-16 h-16 rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-[1.01] active:scale-95 border-4 border-white ${
+          className={`fixed bottom-6 right-6 sm:bottom-10 sm:right-10 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-[1.05] active:scale-95 border-4 border-white ${
             isMaintenance ? 'bg-slate-400 text-slate-200 cursor-not-allowed' : 'bg-blue-600 text-white hover:bg-blue-700'
           }`}
         >
-          {isMaintenance ? <Settings size={32} className="animate-spin" /> : <Plus size={32} />}
+          {isMaintenance ? <Settings size={26} className="animate-spin" /> : <Plus size={26} />}
         </button>
       )}
     </DashboardLayout>

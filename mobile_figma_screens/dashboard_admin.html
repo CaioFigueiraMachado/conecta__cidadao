@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta Cidadão - Dashboard Admin</title>
+    <!-- Tailwind CSS para Estilização Premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .title-font {
+            font-family: 'Outfit', sans-serif;
+        }
+        /* Custom scrollbar para simular toque nativo */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        /* Efeito tátil de clique */
+        .tap-active:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
+
+    <div class="text-center mb-8 max-w-xl text-white">
+        <h1 class="text-4xl font-extrabold tracking-tight title-font mb-2">Painel do Administrador</h1>
+        <p class="text-slate-400 text-sm">
+            Importe este arquivo no Figma para obter o Frame do Portal Administrativo de Infraestrutura vetorizado.
+        </p>
+    </div>
+
+    <!-- 📱 SMARTPHONE CONTAINER FRAME -->
+    <div class="relative w-[390px] h-[844px] bg-slate-50 rounded-[50px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] border-[12px] border-slate-900 overflow-hidden flex flex-col select-none">
+        
+        <!-- Status Bar do Celular -->
+        <div class="w-full h-11 bg-slate-50 flex justify-between items-center px-8 flex-shrink-0 text-slate-800 font-bold text-xs relative z-50">
+            <div>09:41</div>
+            <!-- Dynamic Island/Notch Simulado -->
+            <div class="w-28 h-5 bg-black rounded-full absolute left-1/2 -translate-x-1/2 top-3"></div>
+            <div class="flex items-center gap-1.5">
+                <span>📶</span>
+                <span>🛜</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <!-- ──────── SCREEN WRAPPER ──────── -->
+        <div class="flex-grow overflow-y-auto px-5 pb-24 pt-2 space-y-6">
+
+            <!-- Header do Admin -->
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full border-2 border-slate-900 overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=120" class="w-full h-full object-cover" alt="Admin avatar">
+                    </div>
+                    <div>
+                        <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none">Console Master</p>
+                        <h3 class="text-base font-black text-slate-800 leading-tight">Administrador Geral</h3>
+                    </div>
+                </div>
+                <button class="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 tap-active shadow-sm relative">
+                    ⚙️
+                </button>
+            </div>
+
+            <!-- 🎛️ ROLE SWITCHER BAR -->
+            <div class="bg-white p-1 rounded-2xl border border-slate-200/80 flex justify-between shadow-sm">
+                <a href="dashboard_cidadao.html" class="flex-1 py-2 text-center text-[9px] font-black uppercase tracking-wider rounded-xl transition-all tap-active text-slate-400">Cidadão</a>
+                <a href="dashboard_orgao.html" class="flex-1 py-2 text-center text-[9px] font-black uppercase tracking-wider rounded-xl transition-all tap-active text-slate-400">Órgão</a>
+                <a href="dashboard_parceiro.html" class="flex-1 py-2 text-center text-[9px] font-black uppercase tracking-wider rounded-xl transition-all tap-active text-slate-400">Parceiro</a>
+                <a href="dashboard_admin.html" class="flex-1 py-2 text-center text-[9px] font-black uppercase tracking-wider rounded-xl transition-all tap-active bg-blue-600 text-white shadow-sm">Admin</a>
+            </div>
+
+            <!-- Monitor Supabase -->
+            <div class="bg-slate-900 rounded-[2.5rem] p-6 text-white shadow-lg">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <span class="text-[9px] font-black text-slate-400 uppercase tracking-[0.25em]">Supabase Database</span>
+                        <h2 class="text-base font-black title-font mt-1">Conectividade RLS</h2>
+                    </div>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-white/5 p-3 rounded-2xl">
+                        <span class="text-[8px] font-bold text-slate-400 uppercase block mb-1">CPU</span>
+                        <span class="text-sm font-black block">12%</span>
+                    </div>
+                    <div class="bg-white/5 p-3 rounded-2xl">
+                        <span class="text-[8px] font-bold text-slate-400 uppercase block mb-1">Memória</span>
+                        <span class="text-sm font-black block">64%</span>
+                    </div>
+                    <div class="bg-white/5 p-3 rounded-2xl">
+                        <span class="text-[8px] font-bold text-slate-400 uppercase block mb-1">Status</span>
+                        <span class="text-sm font-black text-emerald-400 block">Ativo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diretório de Usuários -->
+            <div class="space-y-3">
+                <h4 class="text-sm font-black text-slate-800 title-font">Diretório de Usuários</h4>
+                <div class="space-y-2.5">
+                    <!-- User Card 1 -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/50 flex justify-between items-center shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full overflow-hidden bg-slate-100">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=80" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h5 class="font-extrabold text-slate-800 text-xs">Júlia Reis</h5>
+                                <p class="text-[9px] text-slate-400 font-bold uppercase mt-0.5">Órgão Público</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1.5 font-sans">
+                            <button class="px-2.5 py-1.5 bg-blue-50 text-blue-600 text-[8px] font-black uppercase rounded-lg tap-active">Editar</button>
+                            <button class="px-2.5 py-1.5 bg-red-50 text-red-500 text-[8px] font-black uppercase rounded-lg tap-active">Bloquear</button>
+                        </div>
+                    </div>
+
+                    <!-- User Card 2 -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/50 flex justify-between items-center shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full overflow-hidden bg-slate-100">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=80" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h5 class="font-extrabold text-slate-800 text-xs">Rodrigo Leme</h5>
+                                <p class="text-[9px] text-slate-400 font-bold uppercase mt-0.5">Parceiro Comercial</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1.5 font-sans">
+                            <button class="px-2.5 py-1.5 bg-blue-50 text-blue-600 text-[8px] font-black uppercase rounded-lg tap-active">Editar</button>
+                            <button class="px-2.5 py-1.5 bg-red-50 text-red-500 text-[8px] font-black uppercase rounded-lg tap-active">Bloquear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ──────── BOTTOM NAVIGATION BAR ──────── -->
+        <div class="absolute bottom-0 inset-x-0 h-20 bg-white border-t border-slate-200/80 flex justify-around items-center px-4 z-40 rounded-b-[38px] pb-4">
+            
+            <a href="dashboard_admin.html" class="flex flex-col items-center gap-1 text-blue-600 font-black text-[9px] uppercase tracking-wider tap-active transition-all">
+                <span class="text-lg">🏠</span>
+                <span>Início</span>
+            </a>
+
+            <a href="criar_ocorrencia.html" class="flex flex-col items-center gap-1 text-slate-400 font-black text-[9px] uppercase tracking-wider tap-active transition-all">
+                <span class="text-lg">➕</span>
+                <span>Reportar</span>
+            </a>
+
+            <a href="clube_beneficios.html" class="flex flex-col items-center gap-1 text-slate-400 font-black text-[9px] uppercase tracking-wider tap-active transition-all">
+                <span class="text-lg">🎁</span>
+                <span>Clube</span>
+            </a>
+
+            <a href="perfil_configuracoes.html" class="flex flex-col items-center gap-1 text-slate-400 font-black text-[9px] uppercase tracking-wider tap-active transition-all">
+                <span class="text-lg">👤</span>
+                <span>Perfil</span>
+            </a>
+
+        </div>
+
+        <!-- Home Indicator do iOS -->
+        <div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-900/60 rounded-full z-50"></div>
+
+    </div>
+
+</body>
+</html>

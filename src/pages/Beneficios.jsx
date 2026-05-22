@@ -98,8 +98,8 @@ export default function Beneficios() {
         <div className="absolute inset-0 opacity-25 bg-[url('https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=1200&auto=format&fit=crop')] bg-cover bg-center" />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900/50 to-slate-900"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-6xl font-black mb-6 tracking-tight">Benefícios e <span className="text-blue-500">Recompensas.</span></h1>
-          <p className="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-4 sm:mb-6 tracking-tight">Benefícios e <span className="text-blue-500">Recompensas.</span></h1>
+          <p className="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
             Sua cidadania gera valor real. Troque seus pontos por benefícios exclusivos em nossos parceiros locais.
           </p>
         </div>
@@ -110,14 +110,14 @@ export default function Beneficios() {
           
           {/* Seção 1: Como Funciona (Estilo Split) */}
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-             <div className="space-y-8">
-                <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest">
+             <div className="space-y-6 sm:space-y-8">
+                <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-600 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-widest">
                   <Award size={14} /> Economia Circular
                 </div>
-                <h2 className="text-4xl font-black text-slate-800 leading-tight tracking-tight">
-                  Pontos que fortalecem <br /><span className="text-blue-600 underline decoration-wavy decoration-2 underline-offset-8">sua cidade.</span>
+                <h2 className="text-3xl sm:text-4xl font-black text-slate-800 leading-tight tracking-tight">
+                  Pontos que fortalecem <br /><span className="text-blue-600 underline decoration-wavy decoration-2 underline-offset-4 sm:underline-offset-8">sua cidade.</span>
                 </h2>
-                <div className="space-y-6 text-lg text-slate-600 leading-relaxed font-medium">
+                <div className="space-y-4 sm:space-y-6 text-base sm:text-lg text-slate-600 leading-relaxed font-medium">
                   <p>
                     Ao reportar e validar ocorrências, você ganha pontos de cidadania. Esses pontos são a "moeda social" do nosso ecossistema.
                   </p>
@@ -125,21 +125,21 @@ export default function Beneficios() {
                     Utilize seus pontos para obter descontos e brindes em padarias, cafeterias e lojas do seu bairro. Você ganha, o comércio local cresce e a cidade melhora.
                   </p>
                 </div>
-                <div className="flex gap-6 pt-4">
+                <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 pt-2 sm:pt-4">
                    {[
                      { label: 'Pontos/Reporte', val: '+50', icon: Zap },
                      { label: 'Parceiros Ativos', val: '120+', icon: ShoppingBag }
                    ].map((item, i) => (
                      <div key={i} className="flex items-center gap-3">
                         <div className="bg-blue-600 text-white p-2 rounded-lg"><item.icon size={18} /></div>
-                        <div><p className="text-xl font-black text-slate-800">{item.val}</p><p className="text-[10px] font-bold text-slate-400 uppercase">{item.label}</p></div>
+                        <div><p className="text-lg sm:text-xl font-black text-slate-800">{item.val}</p><p className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase">{item.label}</p></div>
                      </div>
                    ))}
                 </div>
              </div>
 
              <div className="relative">
-                <div className="bg-white p-8 rounded-[3.5rem] shadow-2xl border border-slate-50 rotate-1">
+                <div className="bg-white p-6 sm:p-8 rounded-3xl sm:rounded-[3.5rem] shadow-2xl border border-slate-50 rotate-1">
                    <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-4">
                         <div className="h-40 bg-blue-100 rounded-3xl overflow-hidden"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=400" className="w-full h-full object-cover" alt="Cafe" /></div>
@@ -165,14 +165,14 @@ export default function Beneficios() {
 
           {/* Seção 2: O Catálogo */}
           <section id="catalogo">
-            <div className="bg-white p-8 md:p-12 rounded-[4rem] shadow-xl border border-slate-50">
-              <div className="flex flex-col md:flex-row items-center gap-6 mb-12">
+            <div className="bg-white p-6 sm:p-8 md:p-12 rounded-3xl sm:rounded-[4rem] shadow-xl border border-slate-50">
+              <div className="flex flex-col md:flex-row items-center gap-4 sm:gap-6 mb-8 sm:mb-12">
                 <div className="relative flex-1 w-full">
-                  <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+                  <Search className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
                   <input
                     type="text"
-                    placeholder="Buscar por benefício ou empresa..."
-                    className="w-full pl-16 pr-8 py-5 bg-slate-50 border-none rounded-3xl focus:ring-2 focus:ring-blue-500/20 transition-all font-bold text-slate-700"
+                    placeholder="Buscar benefício..."
+                    className="w-full pl-12 sm:pl-16 pr-6 sm:pr-8 py-4 sm:py-5 bg-slate-50 border-none rounded-2xl sm:rounded-3xl focus:ring-2 focus:ring-blue-500/20 transition-all font-bold text-sm sm:text-base text-slate-700"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
@@ -191,32 +191,32 @@ export default function Beneficios() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10">
                 {loading ? (
                   <div className="col-span-full py-20 text-center">
                     <Loader2 size={40} className="animate-spin text-blue-600 mx-auto mb-4" />
-                    <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Carregando recompensas...</p>
+                    <p className="text-[10px] sm:text-xs font-black text-slate-400 uppercase tracking-widest">Carregando recompensas...</p>
                   </div>
                 ) : filtered.length === 0 ? (
-                  <div className="col-span-full py-20 text-center bg-slate-50 rounded-[3rem] border border-dashed border-slate-200">
-                    <ShoppingBag size={48} className="mx-auto text-slate-200 mb-4" />
-                    <p className="text-lg font-black text-slate-400 uppercase">Nenhum resultado encontrado.</p>
+                  <div className="col-span-full py-12 sm:py-20 text-center bg-slate-50 rounded-3xl sm:rounded-[3rem] border border-dashed border-slate-200">
+                    <ShoppingBag size={40} className="mx-auto text-slate-200 mb-4 sm:w-[48px] sm:h-[48px]" />
+                    <p className="text-base sm:text-lg font-black text-slate-400 uppercase">Nenhum resultado encontrado.</p>
                   </div>
                 ) : filtered.map(b => (
-                  <div key={b.id} className="group bg-white rounded-[3rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500">
-                    <div className="relative h-56 bg-slate-100 overflow-hidden">
+                  <div key={b.id} className="group bg-white rounded-3xl sm:rounded-[3rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500">
+                    <div className="relative h-48 sm:h-56 bg-slate-100 overflow-hidden">
                       <img src={b.imagem || `https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=800`} alt={b.nome} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                      <div className="absolute top-6 right-6 bg-white/95 backdrop-blur-md px-4 py-2 rounded-2xl font-black text-blue-600 text-xs shadow-xl flex items-center gap-1.5">
+                      <div className="absolute top-4 sm:top-6 right-4 sm:right-6 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl font-black text-blue-600 text-[10px] sm:text-xs shadow-xl flex items-center gap-1.5">
                         <Star size={14} fill="currentColor" /> {b.pontos} PTS
                       </div>
                     </div>
-                    <div className="p-10">
-                      <div className="flex items-center gap-2 mb-4">
-                        <span className="text-[10px] font-black text-blue-500 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-lg">{b.categoria}</span>
-                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{b.empresa}</span>
+                    <div className="p-6 sm:p-10">
+                      <div className="flex flex-wrap items-center gap-2 mb-3 sm:mb-4">
+                        <span className="text-[9px] sm:text-[10px] font-black text-blue-500 uppercase tracking-widest bg-blue-50 px-2 sm:px-3 py-1 rounded-lg">{b.categoria}</span>
+                        <span className="text-[9px] sm:text-[10px] font-black text-slate-400 uppercase tracking-widest">{b.empresa}</span>
                       </div>
-                      <h3 className="text-2xl font-black text-slate-800 mb-4 tracking-tight group-hover:text-blue-600 transition-colors">{b.nome}</h3>
-                      <p className="text-sm text-slate-400 font-medium leading-relaxed mb-8 line-clamp-2">
+                      <h3 className="text-xl sm:text-2xl font-black text-slate-800 mb-3 sm:mb-4 tracking-tight group-hover:text-blue-600 transition-colors">{b.nome}</h3>
+                      <p className="text-xs sm:text-sm text-slate-400 font-medium leading-relaxed mb-6 sm:mb-8 line-clamp-2">
                         {b.descricao || `Válido em ${b.empresa}. Use seus pontos acumulados para resgatar este voucher e aproveitar!`}
                       </p>
                       <button

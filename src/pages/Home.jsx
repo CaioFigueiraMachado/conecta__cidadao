@@ -10,8 +10,7 @@ import Layout from '../components/Layout';
 import { useAuth } from '../contexts/AuthContext';
 import { getAllReports, getAllBenefits } from '../services/storage';
 
-// Import do vídeo local
-import pitchVideo from '../assets/pitch.mp4';
+// Import do vídeo local (movido para public para melhor carregamento)
 
 export default function Home() {
   const { user } = useAuth();
@@ -94,11 +93,13 @@ export default function Home() {
                 <X size={24} />
               </button>
               <video
-                src={pitchVideo}
                 className="w-full h-full object-contain"
                 controls
                 autoPlay
-              />
+              >
+                <source src="/pitch.mp4" type="video/mp4" />
+                Seu navegador não suporta a visualização de vídeos.
+              </video>
             </div>
           </div>
         )}

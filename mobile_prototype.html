@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta Cidadão - Simulator Pro</title>
+    <!-- Tailwind CSS para Estilização Premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .title-font {
+            font-family: 'Outfit', sans-serif;
+        }
+        /* Custom scrollbar para simular toque nativo */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        /* Efeito tátil de clique */
+        .tap-active:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
+
+    <div class="text-center mb-8 max-w-xl text-white">
+        <h1 class="text-4xl font-extrabold tracking-tight title-font mb-2">Simulador Conecta Cidadão Pro</h1>
+        <p class="text-slate-400 text-sm">
+            Protótipo completo com todos os <b>Dashboards (Cidadão, Órgão, Parceiro e Admin)</b> e a tela de <b>Perfil & Configurações</b>. Use o plugin <b>"HTML to Design"</b> no Figma para obter todas as telas prontas e 100% editáveis!
+        </p>
+    </div>
+
+    <!-- 📱 SMARTPHONE CONTAINER FRAME -->
+    <div class="relative w-[390px] h-[844px] bg-slate-50 rounded-[50px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] border-[12px] border-slate-900 overflow-hidden flex flex-col select-none">
+        
+        <!-- Status Bar do Celular -->
+        <div class="w-full h-11 bg-slate-50 flex justify-between items-center px-8 flex-shrink-0 text-slate-800 font-bold text-xs relative z-50">
+            <div>09:41</div>
+            <!-- Dynamic Island/Notch Simulado -->
+            <div class="w-28 h-5 bg-black rounded-full absolute left-1/2 -translate-x-1/2 top-3"></div>
+            <div class="flex items-center gap-1.5">
+                <span>📶</span>
+                <span>🛜</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <!-- ──────── SCREEN WRAPPER & TAB CONTENT ──────── -->
+        <div class="flex-grow overflow-y-auto px-5 pb-24 pt-2">
+
+            <!-- ================= SCREEN 1: DASHBOARDS (WITH ROLE SWITCHER) ================= -->
+            <div id="tab-dashboard" class="space-y-6">
+                <!-- Header do Usuário -->
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full border-2 border-blue-500 overflow-hidden bg-slate-200">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=120" class="w-full h-full object-cover" id="header-avatar" alt="User image">
+                        </div>
+                        <div>
+                            <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none">Área de Trabalho</p>
+                            <h3 class="text-base font-black text-slate-800 leading-tight" id="header-name">Olá, Caio Machado</h3>
+                        </div>
+                    </div>
+                    <button class="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 tap-active shadow-sm relative">
+                        🔔
+                        <span class="absolute top-2 right-2 w-1.5 h-1.5 bg-orange-500 rounded-full"></span>
+                    </button>
+                </div>
+
+                <!-- 🎛️ ROLE SWITCHER BAR (SELETOR DE DASHBOARD) -->
+                <div class="bg-white p-1 rounded-2xl border border-slate-200/80 flex justify-between shadow-sm">
+                    <button onclick="switchRole('cidadao')" id="role-cidadao" class="flex-1 py-2 text-[9px] font-black uppercase tracking-wider rounded-xl transition-all tap-active bg-blue-600 text-white shadow-sm">Cidadão</button>
+                    <button onclick="switchRole('orgao')" id="role-orgao" class="flex-1 py-2 text-[9px] font-black uppercase tracking-wider rounded-xl transition-all tap-active text-slate-400">Órgão</button>
+                    <button onclick="switchRole('parceiro')" id="role-parceiro" class="flex-1 py-2 text-[9px] font-black uppercase tracking-wider rounded-xl transition-all tap-active text-slate-400">Parceiro</button>
+                    <button onclick="switchRole('admin')" id="role-admin" class="flex-1 py-2 text-[9px] font-black uppercase tracking-wider rounded-xl transition-all tap-active text-slate-400">Admin</button>
+                </div>
+
+                <!-- ────── A. DASHBOARD CIDADÃO CONTENT ────── -->
+                <div id="content-cidadao" class="space-y-6">
+                    <!-- Card de Gamificação (Guardião Urbano) -->
+                    <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-[2.5rem] p-6 text-white shadow-lg shadow-blue-500/20 relative overflow-hidden">
+                        <div class="absolute -right-6 -top-6 text-white/5 pointer-events-none">
+                            <svg class="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                        
+                        <span class="text-[9px] font-black text-blue-200 uppercase tracking-[0.25em]">Nível de Engajamento</span>
+                        <h2 class="text-xl font-black title-font mt-1 mb-6">Guardião Urbano</h2>
+                        
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-black text-blue-100">
+                                <span>350 pts acumulados</span>
+                                <span>Meta: 600 pts</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-blue-900/40 rounded-full overflow-hidden p-0.5">
+                                <div class="bg-yellow-400 h-full rounded-full shadow-[0_0_10px_rgba(250,204,21,0.6)]" style="width: 58%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reportes Recentes Cidadão -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h4 class="text-sm font-black text-slate-800 title-font">Seus Reportes Recentes</h4>
+                            <span class="text-[9px] font-black text-blue-600 uppercase tracking-widest cursor-pointer">Ver Tudo</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white rounded-3xl p-5 border border-slate-100 flex items-center justify-between shadow-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-base">⚠️</div>
+                                    <div>
+                                        <h5 class="font-extrabold text-slate-800 text-xs">Buraco na Via Principal</h5>
+                                        <p class="text-[10px] text-slate-400 font-medium">Av. Paulista, 1000</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 bg-orange-50 text-orange-600 rounded-full text-[8px] font-black uppercase tracking-wider border border-orange-100">Pendente</span>
+                            </div>
+                            <div class="bg-white rounded-3xl p-5 border border-slate-100 flex items-center justify-between shadow-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-2xl bg-purple-100 flex items-center justify-center text-base">⏳</div>
+                                    <div>
+                                        <h5 class="font-extrabold text-slate-800 text-xs">Poste de Luz Apagado</h5>
+                                        <p class="text-[10px] text-slate-400 font-medium">Rua Augusta, 450</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 bg-purple-50 text-purple-600 rounded-full text-[8px] font-black uppercase tracking-wider border border-purple-100">Em Andamento</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ────── B. DASHBOARD ÓRGÃO CONTENT (PUBLIC AGENCY) ────── -->
+                <div id="content-orgao" class="space-y-6 hidden">
+                    <!-- Estatísticas do Município -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white p-5 rounded-3xl border border-slate-200/60 shadow-sm">
+                            <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block mb-1">Chamados Ativos</span>
+                            <span class="text-3xl font-black text-slate-800 block">42</span>
+                            <span class="text-[9px] font-bold text-red-500 mt-2 block">↑ 12 esta semana</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-3xl border border-slate-200/60 shadow-sm">
+                            <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block mb-1">Resolvidos</span>
+                            <span class="text-3xl font-black text-slate-800 block">189</span>
+                            <span class="text-[9px] font-bold text-emerald-500 mt-2 block">✓ 94% de eficiência</span>
+                        </div>
+                    </div>
+
+                    <!-- Fila de Demandas Críticas -->
+                    <div class="space-y-4">
+                        <h4 class="text-sm font-black text-slate-800 title-font">Fila de Demandas Prioritárias</h4>
+                        <div class="space-y-3">
+                            <!-- Demanda 1 -->
+                            <div class="bg-white rounded-3xl p-5 border border-slate-100 flex items-center justify-between shadow-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-2xl bg-red-100 flex items-center justify-center text-base">🚨</div>
+                                    <div>
+                                        <h5 class="font-extrabold text-slate-800 text-xs">Semáforo de Pedestre Quebrado</h5>
+                                        <p class="text-[10px] text-slate-400 font-medium">Cruzamento Av. Rebouças</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 bg-red-50 text-red-600 rounded-full text-[8px] font-black uppercase tracking-wider border border-red-100">Urgente</span>
+                            </div>
+
+                            <!-- Demanda 2 -->
+                            <div class="bg-white rounded-3xl p-5 border border-slate-100 flex items-center justify-between shadow-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-base">⚠️</div>
+                                    <div>
+                                        <h5 class="font-extrabold text-slate-800 text-xs">Vazamento de Esgoto na Via</h5>
+                                        <p class="text-[10px] text-slate-400 font-medium">Rua da Consolação, 1800</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 bg-orange-50 text-orange-600 rounded-full text-[8px] font-black uppercase tracking-wider border border-orange-100">Alta</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ────── C. DASHBOARD PARCEIRO CONTENT (BUSINESS PARTNER) ────── -->
+                <div id="content-parceiro" class="space-y-6 hidden">
+                    <!-- Desempenho Comercial -->
+                    <div class="bg-gradient-to-br from-purple-600 to-indigo-800 rounded-[2.5rem] p-6 text-white shadow-lg shadow-purple-500/20">
+                        <span class="text-[9px] font-black text-purple-200 uppercase tracking-[0.25em]">Painel de Resultados</span>
+                        <h2 class="text-xl font-black title-font mt-1 mb-6">Desempenho Comercial</h2>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <span class="text-[8px] font-bold text-purple-200 uppercase block">Vouchers Resgatados</span>
+                                <span class="text-2xl font-black block">184 cupons</span>
+                            </div>
+                            <div>
+                                <span class="text-[8px] font-bold text-purple-200 uppercase block">Novos Clientes</span>
+                                <span class="text-2xl font-black block">+62 locais</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cadastrar Novo Voucher Form -->
+                    <div class="bg-white p-6 rounded-3xl border border-slate-200/60 shadow-sm space-y-4">
+                        <h4 class="text-xs font-black text-slate-800 uppercase tracking-widest">Criar Recompensa Comercial</h4>
+                        <div class="space-y-3">
+                            <input type="text" placeholder="Nome do cupom (Ex: 15% Desconto Café)" class="w-full px-4 py-3 bg-slate-100 border-none rounded-xl font-bold text-xs outline-none">
+                            <div class="grid grid-cols-2 gap-3">
+                                <input type="number" placeholder="Pontos (Ex: 100)" class="w-full px-4 py-3 bg-slate-100 border-none rounded-xl font-bold text-xs outline-none">
+                                <input type="number" placeholder="Estoque (Ex: 50)" class="w-full px-4 py-3 bg-slate-100 border-none rounded-xl font-bold text-xs outline-none">
+                            </div>
+                            <button class="w-full bg-purple-600 text-white font-black py-3.5 rounded-xl text-[9px] tracking-wider uppercase tap-active shadow-md shadow-purple-500/20">Criar Voucher</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ────── D. DASHBOARD ADMIN CONTENT ────── -->
+                <div id="content-admin" class="space-y-6 hidden">
+                    <!-- Status do Servidor e Banco -->
+                    <div class="bg-slate-900 rounded-[2.5rem] p-6 text-white shadow-lg">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <span class="text-[9px] font-black text-slate-400 uppercase tracking-[0.25em]">Métricas de Infraestrutura</span>
+                                <h2 class="text-lg font-black title-font mt-1">Status do Supabase</h2>
+                            </div>
+                            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-white/5 p-3 rounded-2xl">
+                                <span class="text-[8px] font-bold text-slate-400 uppercase block mb-1">CPU</span>
+                                <span class="text-sm font-black block">12%</span>
+                            </div>
+                            <div class="bg-white/5 p-3 rounded-2xl">
+                                <span class="text-[8px] font-bold text-slate-400 uppercase block mb-1">Memória</span>
+                                <span class="text-sm font-black block">64%</span>
+                            </div>
+                            <div class="bg-white/5 p-3 rounded-2xl">
+                                <span class="text-[8px] font-bold text-slate-400 uppercase block mb-1">Banco RLS</span>
+                                <span class="text-sm font-black text-emerald-400 block">Ativo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Usuários Recentes -->
+                    <div class="space-y-3">
+                        <h4 class="text-sm font-black text-slate-800 title-font">Diretório de Usuários</h4>
+                        <div class="space-y-2.5">
+                            <!-- Admin User Card 1 -->
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200/50 flex justify-between items-center shadow-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-full overflow-hidden bg-slate-100">
+                                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=80" class="w-full h-full object-cover">
+                                    </div>
+                                    <div>
+                                        <h5 class="font-extrabold text-slate-800 text-xs">Júlia Reis</h5>
+                                        <p class="text-[9px] text-slate-400 font-bold uppercase mt-0.5">Órgão Público</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="px-3 py-1.5 bg-blue-50 text-blue-600 text-[8px] font-black uppercase rounded-lg tap-active">Editar</button>
+                                    <button class="px-3 py-1.5 bg-red-50 text-red-500 text-[8px] font-black uppercase rounded-lg tap-active">Banir</button>
+                                </div>
+                            </div>
+
+                            <!-- Admin User Card 2 -->
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200/50 flex justify-between items-center shadow-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-full overflow-hidden bg-slate-100">
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=80" class="w-full h-full object-cover">
+                                    </div>
+                                    <div>
+                                        <h5 class="font-extrabold text-slate-800 text-xs">Rodrigo Leme</h5>
+                                        <p class="text-[9px] text-slate-400 font-bold uppercase mt-0.5">Parceiro Comercial</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="px-3 py-1.5 bg-blue-50 text-blue-600 text-[8px] font-black uppercase rounded-lg tap-active">Editar</button>
+                                    <button class="px-3 py-1.5 bg-red-50 text-red-500 text-[8px] font-black uppercase rounded-lg tap-active">Banir</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SCREEN 2: REPORT FORM ================= -->
+            <div id="tab-report" class="space-y-6 hidden">
+                <div class="text-center">
+                    <h3 class="text-xl font-black text-slate-800 title-font">Nova Ocorrência</h3>
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-0.5">Sua voz transforma a cidade</p>
+                </div>
+
+                <form class="space-y-5" onsubmit="event.preventDefault();">
+                    <!-- Título -->
+                    <div class="space-y-1">
+                        <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">O que aconteceu?</label>
+                        <input type="text" placeholder="Ex: Vazamento de água, buraco..." class="w-full px-5 py-3.5 bg-slate-100 border-none rounded-2xl focus:ring-2 focus:ring-blue-500 font-bold text-xs outline-none transition-all">
+                    </div>
+
+                    <!-- Seletor de Categoria (Chips Horizontais) -->
+                    <div class="space-y-2">
+                        <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Categoria</label>
+                        <div class="flex gap-2 overflow-x-auto pb-1">
+                            <span class="px-4 py-2.5 bg-blue-600 text-white rounded-xl text-xs font-bold tap-active flex items-center gap-1.5 flex-shrink-0 cursor-pointer shadow-md shadow-blue-500/20">🛣️ Asfalto</span>
+                            <span class="px-4 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold tap-active flex items-center gap-1.5 flex-shrink-0 cursor-pointer">💡 Iluminação</span>
+                            <span class="px-4 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold tap-active flex items-center gap-1.5 flex-shrink-0 cursor-pointer">🗑️ Lixo</span>
+                            <span class="px-4 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold tap-active flex items-center gap-1.5 flex-shrink-0 cursor-pointer">🚨 Segurança</span>
+                        </div>
+                    </div>
+
+                    <!-- Mapa Simulado -->
+                    <div class="space-y-2">
+                        <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Localização no Mapa</label>
+                        <div class="w-full h-32 rounded-2xl overflow-hidden border border-slate-200 shadow-inner relative z-0">
+                            <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=400" class="w-full h-full object-cover" alt="Map mockup">
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <span class="text-3xl drop-shadow-md transform -translate-y-2">📍</span>
+                            </div>
+                            <div class="absolute bottom-2 left-2 right-2 bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg border border-slate-100 text-center pointer-events-none">
+                                <p class="text-[8px] font-black text-slate-500 uppercase tracking-tight">Arraste para marcar o local exato</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nível de Urgência -->
+                    <div class="space-y-2">
+                        <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Nível de Urgência</label>
+                        <div class="grid grid-cols-3 gap-2 font-sans">
+                            <span class="py-2.5 text-center bg-white border border-slate-200 text-slate-600 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer hover:border-emerald-500 hover:text-emerald-600">Baixa</span>
+                            <span class="py-2.5 text-center bg-blue-50 border border-blue-200 text-blue-600 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer shadow-sm">Média</span>
+                            <span class="py-2.5 text-center bg-white border border-slate-200 text-slate-600 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer hover:border-red-500 hover:text-red-600">Alta</span>
+                        </div>
+                    </div>
+
+                    <!-- Detalhes -->
+                    <div class="space-y-1">
+                        <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Descrição</label>
+                        <textarea rows="2" placeholder="Detalhes do problema (opcional)..." class="w-full px-5 py-3 bg-slate-100 border-none rounded-2xl focus:ring-2 focus:ring-blue-500 font-bold text-xs outline-none resize-none transition-all"></textarea>
+                    </div>
+
+                    <!-- Enviar -->
+                    <button class="w-full bg-blue-600 text-white font-black py-4 rounded-2xl shadow-xl shadow-blue-500/20 tap-active uppercase tracking-widest text-[10px]">
+                        Enviar Ocorrência
+                    </button>
+                </form>
+            </div>
+
+            <!-- ================= SCREEN 3: BENEFITS ================= -->
+            <div id="tab-benefits" class="space-y-6 hidden">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="text-xl font-black text-slate-800 title-font">Clube de Benefícios</h3>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-0.5">Sua cidadania vale prêmios</p>
+                    </div>
+                    <div class="bg-yellow-400/10 text-yellow-600 border border-yellow-400/20 px-3.5 py-1.5 rounded-full font-black text-[10px] tracking-wide">
+                        ⭐ 350 pts
+                    </div>
+                </div>
+
+                <!-- Grid de Vouchers -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/60 shadow-sm flex flex-col">
+                        <div class="h-28 w-full bg-slate-100 relative">
+                            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=150" class="w-full h-full object-cover">
+                            <span class="absolute top-2 right-2 bg-slate-900/80 backdrop-blur-md text-white text-[9px] font-black px-2 py-0.5 rounded-full">CAFÉ</span>
+                        </div>
+                        <div class="p-4 flex-grow flex flex-col justify-between space-y-3">
+                            <div>
+                                <h5 class="font-extrabold text-slate-800 text-xs line-clamp-1 leading-tight">Café Espresso Grátis</h5>
+                                <p class="text-[9px] text-slate-400 font-bold uppercase mt-0.5">Starbucks</p>
+                            </div>
+                            <button class="w-full bg-blue-600 text-white font-black py-2 rounded-xl text-[9px] tracking-wider tap-active shadow-sm">RESGATAR • 80 PTS</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/60 shadow-sm flex flex-col">
+                        <div class="h-28 w-full bg-slate-100 relative">
+                            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=150" class="w-full h-full object-cover">
+                            <span class="absolute top-2 right-2 bg-slate-900/80 backdrop-blur-md text-white text-[9px] font-black px-2 py-0.5 rounded-full">MERCADO</span>
+                        </div>
+                        <div class="p-4 flex-grow flex flex-col justify-between space-y-3">
+                            <div>
+                                <h5 class="font-extrabold text-slate-800 text-xs line-clamp-1 leading-tight">R$ 15 em Desconto</h5>
+                                <p class="text-[9px] text-slate-400 font-bold uppercase mt-0.5">Pão de Açúcar</p>
+                            </div>
+                            <button class="w-full bg-blue-600 text-white font-black py-2 rounded-xl text-[9px] tracking-wider tap-active shadow-sm">RESGATAR • 150 PTS</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/60 shadow-sm flex flex-col">
+                        <div class="h-28 w-full bg-slate-100 relative">
+                            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=150" class="w-full h-full object-cover">
+                            <span class="absolute top-2 right-2 bg-slate-900/80 backdrop-blur-md text-white text-[9px] font-black px-2 py-0.5 rounded-full">LIVRARIA</span>
+                        </div>
+                        <div class="p-4 flex-grow flex flex-col justify-between space-y-3">
+                            <div>
+                                <h5 class="font-extrabold text-slate-800 text-xs line-clamp-1 leading-tight">Cupom R$ 20 OFF</h5>
+                                <p class="text-[9px] text-slate-400 font-bold uppercase mt-0.5">Livraria Cultura</p>
+                            </div>
+                            <button class="w-full bg-blue-600 text-white font-black py-2 rounded-xl text-[9px] tracking-wider tap-active shadow-sm">RESGATAR • 200 PTS</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/60 shadow-sm flex flex-col">
+                        <div class="h-28 w-full bg-slate-100 relative">
+                            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=150" class="w-full h-full object-cover">
+                            <span class="absolute top-2 right-2 bg-slate-900/80 backdrop-blur-md text-white text-[9px] font-black px-2 py-0.5 rounded-full">CURSO</span>
+                        </div>
+                        <div class="p-4 flex-grow flex flex-col justify-between space-y-3">
+                            <div>
+                                <h5 class="font-extrabold text-slate-800 text-xs line-clamp-1 leading-tight">Curso Online Grátis</h5>
+                                <p class="text-[9px] text-slate-400 font-bold uppercase mt-0.5">Alura</p>
+                            </div>
+                            <button class="w-full bg-blue-600 text-white font-black py-2 rounded-xl text-[9px] tracking-wider tap-active shadow-sm">RESGATAR • 300 PTS</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SCREEN 4: PROFILE & SETTINGS ================= -->
+            <div id="tab-profile" class="space-y-6 hidden">
+                <div class="text-center mb-6">
+                    <h3 class="text-xl font-black text-slate-800 title-font">Seu Perfil</h3>
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-0.5">Configurações e Conquistas</p>
+                </div>
+
+                <!-- Perfil Card Completo -->
+                <div class="bg-white rounded-[2.5rem] p-6 border border-slate-200/60 shadow-sm flex flex-col items-center text-center space-y-4">
+                    <div class="w-24 h-24 rounded-full border-4 border-blue-500/20 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 inset-x-0 bg-blue-600 text-white text-[8px] font-black py-1 uppercase tracking-wider">Nível 4</div>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-slate-800 text-base leading-tight">Caio Figueira Machado</h4>
+                        <p class="text-xs font-semibold text-slate-400 mt-1">caio.machado@conectacidadao.com</p>
+                    </div>
+                    <!-- Badges de Conquistas -->
+                    <div class="w-full border-t border-slate-100 pt-4">
+                        <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block mb-3 text-left">Medalhas de Cidadania</span>
+                        <div class="flex gap-3 overflow-x-auto pb-1">
+                            <span class="px-3.5 py-2 bg-amber-50 text-amber-700 border border-amber-200/50 rounded-2xl text-[10px] font-black flex items-center gap-1.5 flex-shrink-0">🏅 Fiscal do Bairro</span>
+                            <span class="px-3.5 py-2 bg-emerald-50 text-emerald-700 border border-emerald-200/50 rounded-2xl text-[10px] font-black flex items-center gap-1.5 flex-shrink-0">🌿 Eco-Guardião</span>
+                            <span class="px-3.5 py-2 bg-indigo-50 text-indigo-700 border border-indigo-200/50 rounded-2xl text-[10px] font-black flex items-center gap-1.5 flex-shrink-0">🎯 Caçador de Buracos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configurações Parametrizáveis -->
+                <div class="bg-white rounded-[2.5rem] p-6 border border-slate-200/60 shadow-sm space-y-4">
+                    <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block">Parâmetros do Dispositivo</span>
+                    <div class="space-y-4">
+                        <!-- Switch 1 -->
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h5 class="text-xs font-extrabold text-slate-800">Notificações Push</h5>
+                                <p class="text-[10px] text-slate-400 font-medium">Alertas de alteração de ocorrências</p>
+                            </div>
+                            <button onclick="toggleSwitch('sw1')" id="sw1" class="w-11 h-6 bg-blue-600 rounded-full p-1 transition-colors duration-300 flex items-center justify-end">
+                                <span class="w-4 h-4 bg-white rounded-full shadow"></span>
+                            </button>
+                        </div>
+
+                        <!-- Switch 2 -->
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h5 class="text-xs font-extrabold text-slate-800">Localização em Background</h5>
+                                <p class="text-[10px] text-slate-400 font-medium">Rastrear localização do reporte no mapa</p>
+                            </div>
+                            <button onclick="toggleSwitch('sw2')" id="sw2" class="w-11 h-6 bg-blue-600 rounded-full p-1 transition-colors duration-300 flex items-center justify-end">
+                                <span class="w-4 h-4 bg-white rounded-full shadow"></span>
+                            </button>
+                        </div>
+
+                        <!-- Switch 3 -->
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h5 class="text-xs font-extrabold text-slate-800">Acesso Biométrico</h5>
+                                <p class="text-[10px] text-slate-400 font-medium">Desbloquear com FaceID ou Impressão</p>
+                            </div>
+                            <button onclick="toggleSwitch('sw3')" id="sw3" class="w-11 h-6 bg-slate-200 rounded-full p-1 transition-colors duration-300 flex items-center justify-start">
+                                <span class="w-4 h-4 bg-white rounded-full shadow"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botão Logout -->
+                <button class="w-full bg-red-50 text-red-500 font-black py-4 rounded-3xl tap-active uppercase tracking-widest text-[9px] border border-red-200">
+                    Sair da Conta
+                </button>
+            </div>
+
+        </div>
+
+        <!-- ──────── BOTTOM NAVIGATION BAR ──────── -->
+        <div class="absolute bottom-0 inset-x-0 h-20 bg-white border-t border-slate-200/80 flex justify-around items-center px-4 z-40 rounded-b-[38px] pb-4">
+            
+            <!-- Tab Button 1: Dashboard -->
+            <button onclick="switchTab('dashboard')" class="flex flex-col items-center gap-1 text-blue-600 font-black text-[9px] uppercase tracking-wider tap-active transition-all" id="btn-dashboard">
+                <span class="text-lg">🏠</span>
+                <span>Início</span>
+            </button>
+
+            <!-- Tab Button 2: Report -->
+            <button onclick="switchTab('report')" class="flex flex-col items-center gap-1 text-slate-400 font-black text-[9px] uppercase tracking-wider tap-active transition-all" id="btn-report">
+                <span class="text-lg">➕</span>
+                <span>Reportar</span>
+            </button>
+
+            <!-- Tab Button 3: Benefits -->
+            <button onclick="switchTab('benefits')" class="flex flex-col items-center gap-1 text-slate-400 font-black text-[9px] uppercase tracking-wider tap-active transition-all" id="btn-benefits">
+                <span class="text-lg">🎁</span>
+                <span>Clube</span>
+            </button>
+
+            <!-- Tab Button 4: Profile -->
+            <button onclick="switchTab('profile')" class="flex flex-col items-center gap-1 text-slate-400 font-black text-[9px] uppercase tracking-wider tap-active transition-all" id="btn-profile">
+                <span class="text-lg">👤</span>
+                <span>Perfil</span>
+            </button>
+
+        </div>
+
+        <!-- Home Indicator do iOS -->
+        <div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-900/60 rounded-full z-50"></div>
+
+    </div>
+
+    <!-- Script para Interatividade no Navegador -->
+    <script>
+        // Função para alternar as Abas Inferiores
+        function switchTab(tabName) {
+            // Esconde todas as abas
+            document.getElementById('tab-dashboard').classList.add('hidden');
+            document.getElementById('tab-report').classList.add('hidden');
+            document.getElementById('tab-benefits').classList.add('hidden');
+            document.getElementById('tab-profile').classList.add('hidden');
+
+            // Remove o estado de destaque de todos os botões
+            const buttons = ['dashboard', 'report', 'benefits', 'profile'];
+            buttons.forEach(btn => {
+                const el = document.getElementById('btn-' + btn);
+                el.classList.remove('text-blue-600');
+                el.classList.add('text-slate-400');
+            });
+
+            // Mostra a aba selecionada
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+            // Adiciona destaque ao botão selecionado
+            const activeBtn = document.getElementById('btn-' + tabName);
+            activeBtn.classList.remove('text-slate-400');
+            activeBtn.classList.add('text-blue-600');
+        }
+
+        // Função para alternar os Perfis de Dashboard (Cidadão, Órgão, Parceiro, Admin)
+        function switchRole(roleName) {
+            // Oculta todos os conteúdos de dashboards
+            document.getElementById('content-cidadao').classList.add('hidden');
+            document.getElementById('content-orgao').classList.add('hidden');
+            document.getElementById('content-parceiro').classList.add('hidden');
+            document.getElementById('content-admin').classList.add('hidden');
+
+            // Remove classes ativas de botões da barra
+            const roles = ['cidadao', 'orgao', 'parceiro', 'admin'];
+            roles.forEach(r => {
+                const btn = document.getElementById('role-' + r);
+                btn.className = "flex-1 py-2 text-[9px] font-black uppercase tracking-wider rounded-xl transition-all tap-active text-slate-400";
+            });
+
+            // Mostra o conteúdo do dashboard selecionado
+            document.getElementById('content-' + roleName).classList.remove('hidden');
+
+            // Ativa o botão selecionado
+            const activeBtn = document.getElementById('role-' + roleName);
+            activeBtn.className = "flex-1 py-2 text-[9px] font-black uppercase tracking-wider rounded-xl transition-all tap-active bg-blue-600 text-white shadow-sm";
+
+            // Modifica avatar/nome do header dinamicamente no simulador para maior imersão
+            const avatar = document.getElementById('header-avatar');
+            const name = document.getElementById('header-name');
+
+            if (roleName === 'cidadao') {
+                avatar.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=120";
+                name.innerHTML = "Olá, Caio Machado";
+            } else if (roleName === 'orgao') {
+                avatar.src = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=120";
+                name.innerHTML = "Sec. de Obras de SP";
+            } else if (roleName === 'parceiro') {
+                avatar.src = "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?q=80&w=120";
+                name.innerHTML = "Starbucks - Paulista";
+            } else if (roleName === 'admin') {
+                avatar.src = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=120";
+                name.innerHTML = "Administrador Geral";
+            }
+        }
+
+        // Função para simular o Toggle Switches das Configurações
+        function toggleSwitch(id) {
+            const el = document.getElementById(id);
+            const isCurrentlyOn = el.classList.contains('bg-blue-600');
+            
+            if (isCurrentlyOn) {
+                // Desliga
+                el.classList.remove('bg-blue-600');
+                el.classList.add('bg-slate-200');
+                el.classList.remove('justify-end');
+                el.classList.add('justify-start');
+            } else {
+                // Liga
+                el.classList.remove('bg-slate-200');
+                el.classList.add('bg-blue-600');
+                el.classList.remove('justify-start');
+                el.classList.add('justify-end');
+            }
+        }
+    </script>
+</body>
+</html>

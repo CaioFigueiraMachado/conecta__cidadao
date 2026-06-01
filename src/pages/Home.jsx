@@ -82,15 +82,15 @@ export default function Home() {
         {showVideo && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             <div
-              className="absolute inset-0 bg-slate-900/95 backdrop-blur-xl animate-fade-in"
-              onClick={() => setShowVideo(false)}
-            ></div>
+                className="absolute inset-0 bg-transparent animate-fade-in"
+                onClick={() => setShowVideo(false)}
+              ></div>
             <div className="relative w-full max-w-5xl aspect-video bg-black rounded-[3rem] overflow-hidden shadow-2xl animate-scale-in">
               <button
                 onClick={() => setShowVideo(false)}
-                className="absolute top-8 right-8 z-50 bg-white/10 hover:bg-white/20 text-white p-4 rounded-full backdrop-blur-md transition-all"
+                className="absolute top-8 right-8 z-50 bg-white/10 hover:bg-white/20 text-white p-8 rounded-full backdrop-blur-md transition-all"
               >
-                <X size={24} />
+                <X size={48} />
               </button>
               <video
                 className="w-full h-full object-contain"
